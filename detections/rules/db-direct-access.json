@@ -1,0 +1,15 @@
+{
+  "id": "TW-RULE-001",
+  "name": "Unauthorized DB Access",
+  "severity": "high",
+  "conditions": {
+    "event_type": "network_connection",
+    "dst_namespace": "data",
+    "dst_workload": "postgres",
+    "dst_port": 5432,
+    "src_namespace_not_in": [
+      "app"
+    ]
+  },
+  "recommendation": "Investigate source workload and isolate it if unauthorized."
+}

@@ -1,0 +1,13 @@
+scenarios:
+  - id: TW-SCENARIO-001
+    name: db-direct-access
+    description: Unauthorized direct access attempt to database
+    mitre: T1046-like service discovery / unauthorized access validation
+  - id: TW-SCENARIO-002
+    name: suspicious-egress
+    description: Suspicious outbound connection from internal workload
+    mitre: T1071-like application layer suspicious communication
+  - id: TW-SCENARIO-003
+    name: brute-force-simulation
+    description: Repeated login failure simulation
+    mitre: T1110-like brute force behavior

@@ -1,0 +1,10 @@
+playbooks:
+  - rule_id: TW-RULE-001
+    action: isolate_workload
+    description: Isolate suspicious source workload using NetworkPolicy
+  - rule_id: TW-RULE-002
+    action: restrict_egress
+    description: Restrict suspicious outbound connection
+  - rule_id: TW-RULE-003
+    action: review_account
+    description: Review account activity and consider MFA or temporary lock

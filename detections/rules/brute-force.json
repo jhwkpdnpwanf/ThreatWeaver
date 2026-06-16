@@ -1,0 +1,10 @@
+{
+  "id": "TW-RULE-003",
+  "name": "Repeated Login Failures",
+  "severity": "medium",
+  "conditions": {
+    "event_type": "login_failed",
+    "min_count_by_username": 5
+  },
+  "recommendation": "Review account activity and consider temporary lock or MFA challenge."
+}

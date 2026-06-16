@@ -1,0 +1,10 @@
+{
+  "id": "TW-RULE-002",
+  "name": "Suspicious Egress",
+  "severity": "high",
+  "conditions": {
+    "event_type": "egress_connection",
+    "dst_namespace": "external"
+  },
+  "recommendation": "Validate destination and apply egress restriction if unauthorized."
+}
