@@ -1,0 +1,28 @@
+start_state: idle
+
+states:
+  idle:
+    action: wait
+    transitions:
+      login: 0.7
+      stop: 0.3
+
+  login:
+    action: login_success
+    transitions:
+      browse: 0.8
+      logout: 0.2
+
+  browse:
+    action: browse_dashboard
+    transitions:
+      browse: 0.4
+      logout: 0.6
+
+  logout:
+    action: logout
+    transitions:
+      stop: 1.0
+
+  stop:
+    end: true

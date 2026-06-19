@@ -1,48 +1,26 @@
-.PHONY: up deploy normal attack-db attack-egress attack-bruteforce detect respond report down clean
+PYTHON := python
+PYTHONPATH := src
+CLI := $(PYTHON) -m threatweaver.interfaces.cli.main
 
-up:
-	@echo "[ThreatWeaver] Creating local kind cluster..."
-	@echo "TODO: kind create cluster --name threatweaver"
+.PHONY: init-actors run-simulation show-events reset-runtime clean
 
-deploy:
-	@echo "[ThreatWeaver] Deploying Kubernetes resources..."
-	@echo "kubectl apply -f k8s/namespaces/namespaces.yaml"
-	@echo "kubectl apply -f k8s/services/"
-	@echo "kubectl apply -f k8s/security/network-policies/"
+init-actors:
+	PYTHONPATH=$(PYTHONPATH) $(CLI) init-actors
 
-normal:
-	@echo "[ThreatWeaver] Generating normal traffic events..."
-	python scenarios/normal-traffic/generate.py
+run-simulation:
+	PYTHONPATH=$(PYTHONPATH) $(CLI) run-simulation --max-steps 10
 
-attack-db:
-	@echo "[ThreatWeaver] Running DB direct access scenario..."
-	python scenarios/attacks/db-direct-access.py
+show-events:
+	$(PYTHON) -m json.tool data/runtime/actors.json
+	@echo ""
+	@echo "--- behavior_events.jsonl ---"
+	@cat data/logs/behavior_events.jsonl
 
-attack-egress:
-	@echo "[ThreatWeaver] Running suspicious egress scenario..."
-	python scenarios/attacks/suspicious-egress.py
+reset-runtime:
+	@rm -rf data/runtime/* data/logs/* data/results/*
+	@mkdir -p data/runtime data/logs data/results
+	@echo "runtime data cleared"
 
-attack-bruteforce:
-	@echo "[ThreatWeaver] Running brute-force simulation scenario..."
-	python scenarios/attacks/brute-force-simulation.py
-
-detect:
-	@echo "[ThreatWeaver] Running detection engine..."
-	python detections/engine.py
-
-respond:
-	@echo "[ThreatWeaver] Generating response recommendation..."
-	python response/notify.py
-
-report:
-	@echo "[ThreatWeaver] Generating markdown report..."
-	python reports/templates/generate_report.py
-
-down:
-	@echo "[ThreatWeaver] Destroying local kind cluster..."
-	@echo "TODO: kind delete cluster --name threatweaver"
-
-clean:
-	@echo "[ThreatWeaver] Cleaning generated logs and reports..."
-	rm -f logs/*.jsonl
-	rm -f reports/output/*.md
+clean: reset-runtime
+	@find . -type d -name __pycache__ -prune -exec rm -rf {} +
+	@find . -type f -name "*.pyc" -delete

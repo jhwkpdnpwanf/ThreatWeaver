@@ -1,0 +1,17 @@
+defaults:
+  seed: 20260619
+
+actors:
+  normal_user:
+    count: 5
+    actor_prefix: normal
+    username_prefix: user
+    role: employee
+    profile: normal_user.yaml
+
+  attacker:
+    count: 2
+    actor_prefix: attacker
+    username_prefix: attacker
+    role: external
+    profile: attacker.yaml

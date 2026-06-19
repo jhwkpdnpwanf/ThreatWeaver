@@ -1,11 +1,25 @@
+# cache
 __pycache__/
 __pycache__
 *.pyc
-.venv/
-logs/*.jsonl
-reports/output/*.md
-.DS_Store
 
+# venv
+.venv
+.venv*
+
+# logs
+logs/*.jsonl
+
+# report
+reports/output/*.md
+
+# runtime data
+data/runtime/*
+data/logs/*
+data/results/*
+
+# editor
+.vscode/
 
 # Exclude during development
 README.md

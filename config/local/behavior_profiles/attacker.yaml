@@ -1,0 +1,23 @@
+start_state: idle
+
+states:
+  idle:
+    action: wait
+    transitions:
+      login_attempt: 0.7
+      stop: 0.3
+
+  login_attempt:
+    action: login_failure
+    transitions:
+      login_attempt: 0.5
+      admin_probe: 0.3
+      stop: 0.2
+
+  admin_probe:
+    action: access_admin_api
+    transitions:
+      stop: 1.0
+
+  stop:
+    end: true

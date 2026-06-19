@@ -1,0 +1,8 @@
+ranges:
+  normal_user:
+    cidr: 10.10.10.0/24
+    start_offset: 10
+
+  attacker:
+    cidr: 172.16.50.0/24
+    start_offset: 10
